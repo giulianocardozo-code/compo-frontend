@@ -1,0 +1,200 @@
+{
+  "versao": "0.1.0",
+  "comparacao": "Compare a saída do aluno com `saida` ignorando espaços no fim de cada linha e linhas em branco no fim do texto. `oculto: true` = o aluno não vê a entrada nem a saída esperada, só se passou ou não.",
+  "exercicios": [
+    {
+      "id": "soma-dois",
+      "ordem": 1,
+      "nivel": 1,
+      "titulo": "Soma de dois números",
+      "enunciado": "Leia **dois números inteiros** e mostre **apenas** a soma deles.",
+      "objetivosDeAprendizagem": ["Declarar variáveis", "Ler dados com `leia`", "Calcular com operadores", "Mostrar resultado com `escreva`"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Pense no resultado final: um único número." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Quantos números o usuário vai digitar?" },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "Só a soma, sem texto extra." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Existe algum \"se\" no enunciado?" },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Quantas vezes o cálculo acontece?" },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "Uma para cada número lido. A soma pode ser mostrada direto ou guardada em outra." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Ler, calcular, mostrar." }
+      ],
+      "comandosEnvolvidos": ["inteiro", "leia", "soma", "escreva"],
+      "dicas": [
+        "Você precisa guardar dois valores digitados pelo usuário. Que tipo de variável serve para números inteiros?",
+        "O comando que recebe um valor digitado e guarda em uma variável é o `leia`.",
+        "Depois de ler os dois números, use `escreva` com a conta: `escreva a + b`."
+      ],
+      "codigoInicial": "// Declare as variáveis, leia os valores e mostre a soma\n",
+      "xpBase": 50,
+      "casosDeTeste": [
+        { "entradas": ["3", "4"], "saida": "7" },
+        { "entradas": ["-5", "5"], "saida": "0" },
+        { "entradas": ["10", "20"], "saida": "30", "oculto": true },
+        { "entradas": ["-8", "-2"], "saida": "-10", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você identificou as duas entradas, guardou cada uma em uma variável, calculou a soma e mostrou só o resultado pedido."
+    },
+    {
+      "id": "maior-de-dois",
+      "ordem": 2,
+      "nivel": 2,
+      "titulo": "Qual é o maior?",
+      "enunciado": "Leia **dois números inteiros** e mostre o **maior** deles. Se forem iguais, mostre esse valor.",
+      "objetivosDeAprendizagem": ["Comparar valores", "Tomar decisões com `se` e `senao`"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Mostrar um dos dois números, não os dois." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Dois inteiros." },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "Um único número: o maior." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Qual número mostrar depende de uma comparação." },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Compara-se uma vez só." },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "Uma para cada número lido." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Ler os dois, comparar, mostrar o vencedor." }
+      ],
+      "comandosEnvolvidos": ["inteiro", "leia", "se", "maior", "escreva"],
+      "dicas": [
+        "Você precisa comparar os dois números. Qual operador compara \"maior que\"?",
+        "A estrutura que escolhe entre dois caminhos é o `se ... senao`.",
+        "Se `a > b`, mostre `a`; senão, mostre `b`. O que acontece quando são iguais?"
+      ],
+      "codigoInicial": "",
+      "xpBase": 70,
+      "casosDeTeste": [
+        { "entradas": ["3", "9"], "saida": "9" },
+        { "entradas": ["9", "3"], "saida": "9" },
+        { "entradas": ["5", "5"], "saida": "5" },
+        { "entradas": ["-2", "-7"], "saida": "-2", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você leu os dois valores, comparou-os e usou uma estrutura de decisão para escolher qual mostrar, inclusive no caso de valores iguais."
+    },
+    {
+      "id": "par-ou-impar",
+      "ordem": 3,
+      "nivel": 2,
+      "titulo": "Par ou ímpar",
+      "enunciado": "Leia um **número inteiro** e mostre a palavra `par` se ele for par, ou `impar` (sem acento) se for ímpar.",
+      "objetivosDeAprendizagem": ["Usar o resto da divisão (`%`)", "Decisão com `se`"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Classificar um número em duas categorias." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Um inteiro." },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "Uma palavra: `par` ou `impar`." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Sim: duas respostas possíveis." },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Não." },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "Uma para o número lido." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Ler, descobrir o resto da divisão por 2, decidir." }
+      ],
+      "comandosEnvolvidos": ["inteiro", "leia", "resto", "se", "escreva"],
+      "dicas": [
+        "O que sobra quando você divide um número par por 2? E um ímpar?",
+        "O operador `%` calcula o resto da divisão.",
+        "Teste `numero % 2 = 0` dentro de um `se`. Lembre que comparação usa `=`, e não `<-`."
+      ],
+      "codigoInicial": "",
+      "xpBase": 70,
+      "casosDeTeste": [
+        { "entradas": ["4"], "saida": "par" },
+        { "entradas": ["7"], "saida": "impar" },
+        { "entradas": ["0"], "saida": "par" },
+        { "entradas": ["-3"], "saida": "impar", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você percebeu que o resto da divisão por 2 separa pares de ímpares e usou uma decisão para escolher a mensagem, funcionando também com zero e negativos."
+    },
+    {
+      "id": "media-aprovacao",
+      "ordem": 4,
+      "nivel": 2,
+      "titulo": "Média e aprovação",
+      "enunciado": "Leia **duas notas** (números reais), calcule a **média** e mostre-a em uma linha. Na linha seguinte, mostre `Aprovado` se a média for **7 ou mais**, ou `Reprovado` caso contrário.",
+      "objetivosDeAprendizagem": ["Trabalhar com `real`", "Decisão com valor-limite (>=)", "Combinar cálculo e decisão"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Duas saídas: a média e o resultado." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Duas notas. Podem ter vírgula? Que tipo de variável serve?" },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "A média e uma palavra." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Sim, aprovado ou reprovado." },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Não." },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "Duas notas e, para clareza, a média." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Ler, calcular a média, mostrar, decidir." }
+      ],
+      "comandosEnvolvidos": ["real", "leia", "se", "maior-igual", "escreva"],
+      "dicas": [
+        "Seu algoritmo considera aprovado quem tira exatamente 7?",
+        "Observe a condição do `se`. O que acontece quando a média vale exatamente 7?",
+        "Qual operador representa \"maior ou igual a\"?"
+      ],
+      "codigoInicial": "",
+      "xpBase": 90,
+      "casosDeTeste": [
+        { "entradas": ["8", "7"], "saida": "7.5\nAprovado" },
+        { "entradas": ["5", "6"], "saida": "5.5\nReprovado" },
+        { "entradas": ["7", "7"], "saida": "7.0\nAprovado" },
+        { "entradas": ["10", "4"], "saida": "7.0\nAprovado", "oculto": true },
+        { "entradas": ["6.5", "6.5"], "saida": "6.5\nReprovado", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você usou variáveis reais, calculou a média e tratou corretamente o valor-limite 7 com uma comparação de \"maior ou igual\"."
+    },
+    {
+      "id": "tabuada",
+      "ordem": 5,
+      "nivel": 3,
+      "titulo": "Tabuada",
+      "enunciado": "Leia um **número inteiro** `n` e mostre a tabuada dele de 1 a 10, uma linha para cada multiplicação, no formato `n x i = resultado`.\n\nExemplo para `n = 3`:\n```\n3 x 1 = 3\n3 x 2 = 6\n...\n3 x 10 = 30\n```",
+      "objetivosDeAprendizagem": ["Usar `para` com contador", "Montar uma linha de saída com vários itens"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Dez linhas, todas com o mesmo formato." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Só o `n`." },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "Dez linhas de texto e números misturados." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Não." },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Sim: a mesma conta com um valor que muda de 1 a 10." },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "`n` e um contador." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Ler n; para o contador de 1 a 10, mostrar a linha." }
+      ],
+      "comandosEnvolvidos": ["inteiro", "leia", "para", "escreva"],
+      "dicas": [
+        "Você vai fazer a mesma conta 10 vezes, mudando um número. Que estrutura repete comandos contando?",
+        "A estrutura `para i de 1 ate 10 faca ... fimpara` conta de 1 a 10 usando a variável `i`.",
+        "Dentro do `para`, use `escreva n, \" x \", i, \" = \", n * i`. O `escreva` aceita vários itens separados por vírgula."
+      ],
+      "codigoInicial": "",
+      "xpBase": 110,
+      "casosDeTeste": [
+        { "entradas": ["3"], "saida": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30" },
+        { "entradas": ["7"], "saida": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70" },
+        { "entradas": ["-2"], "saida": "-2 x 1 = -2\n-2 x 2 = -4\n-2 x 3 = -6\n-2 x 4 = -8\n-2 x 5 = -10\n-2 x 6 = -12\n-2 x 7 = -14\n-2 x 8 = -16\n-2 x 9 = -18\n-2 x 10 = -20", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você percebeu que a mesma operação se repete com um valor que muda e usou o `para` com um contador, montando cada linha com vários itens no `escreva`."
+    },
+    {
+      "id": "numero-primo",
+      "ordem": 6,
+      "nivel": 3,
+      "titulo": "É primo?",
+      "enunciado": "Leia um **número inteiro maior ou igual a 2** e mostre `primo` se ele for primo, ou `nao primo` caso contrário.\n\nUm número é primo quando só é divisível por 1 e por ele mesmo.",
+      "objetivosDeAprendizagem": ["Combinar repetição e decisão", "Usar uma variável lógica como sinalizador", "Pensar em estratégia (testar divisores)"],
+      "raciocinio": [
+        { "pergunta": "O que o problema pede?", "pista": "Classificar o número em primo ou não primo." },
+        { "pergunta": "Quais informações precisamos receber?", "pista": "Um inteiro, 2 ou mais." },
+        { "pergunta": "Quais informações precisamos produzir?", "pista": "Uma de duas mensagens." },
+        { "pergunta": "Precisamos tomar alguma decisão?", "pista": "Sim, no final e a cada divisor testado." },
+        { "pergunta": "Precisamos repetir alguma operação?", "pista": "Sim: testar vários divisores possíveis." },
+        { "pergunta": "Quais variáveis serão necessárias?", "pista": "O número, um divisor candidato e um sinalizador lógico (\"achei um divisor\")." },
+        { "pergunta": "Qual seria a sequência de passos?", "pista": "Supor que é primo; testar de 2 até n-1; se algum divide, deixa de ser primo; mostrar." }
+      ],
+      "comandosEnvolvidos": ["inteiro", "logico", "leia", "para", "se", "resto", "escreva"],
+      "dicas": [
+        "Como você descobriria, à mão, se 9 é primo? Quais números você testaria?",
+        "Teste os divisores de 2 até n-1 com um `para`. Um número divide outro quando o resto da divisão é 0.",
+        "Use uma variável `logico` que começa como `verdadeiro` (\"é primo\") e vira `falso` quando algum divisor for encontrado. Decida só depois do laço."
+      ],
+      "codigoInicial": "",
+      "xpBase": 140,
+      "casosDeTeste": [
+        { "entradas": ["2"], "saida": "primo" },
+        { "entradas": ["9"], "saida": "nao primo" },
+        { "entradas": ["13"], "saida": "primo" },
+        { "entradas": ["97"], "saida": "primo", "oculto": true },
+        { "entradas": ["100"], "saida": "nao primo", "oculto": true },
+        { "entradas": ["4"], "saida": "nao primo", "oculto": true }
+      ],
+      "feedbackPositivo": "Muito bem! Você combinou repetição e decisão: testou os divisores possíveis, usou uma variável lógica para lembrar se algum foi encontrado e só decidiu depois do laço."
+    }
+  ]
+}
